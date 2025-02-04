@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عسل البرتقال</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="../style.css"> <!-- Link to your CSS file -->
+</head>
+<body>
+    <!-- Navbar (Same as Home Page) -->
+    <header>
+        <!-- logo -->
+        <a href="#" class="logo"><i class="bx bxs-home"></i>العيدي للعسل</a>
+
+        <!-- menu -->
+        <ul class="nav-list">
+            <li><a href="../index.html" class="active">الرئيسية</a></li>
+            <li><a href="../index.html#shop">متجرنا</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+
+        
+    </header>
+    
+
+    <!-- Product Details Section -->
+    <section class="product-page">
+        <div class="product-image">
+            <img src="../img_ap/or-1k.png" alt="عسل البرتقال">
+        </div>
+        <div class="product-info">
+            <h1>عسل البرتقال</h1>
+            <p class="description">عسل طبيعي من أشجار البرتقال</p>
+            
+            <!-- Size Selection with Quantity Buttons -->
+            <div class="size-selection">
+                <div class="size-option">
+                    <span>250 جرام - دج10.00</span>
+                    <div class="quantity-control">
+                        <button class="quantity-minus" data-size="250g" data-price="10.00">-</button>
+                        <span class="quantity">0</span>
+                        <button class="quantity-plus" data-size="250g" data-price="10.00">+</button>
+                    </div>
+                </div>
+                <div class="size-option">
+                    <span>500 جرام - دج18.00</span>
+                    <div class="quantity-control">
+                        <button class="quantity-minus" data-size="500g" data-price="18.00">-</button>
+                        <span class="quantity">0</span>
+                        <button class="quantity-plus" data-size="500g" data-price="18.00">+</button>
+                    </div>
+                </div>
+                <div class="size-option">
+                    <span>1 كيلو - دج30.00</span>
+                    <div class="quantity-control">
+                        <button class="quantity-minus" data-size="1kg" data-price="30.00">-</button>
+                        <span class="quantity">0</span>
+                        <button class="quantity-plus" data-size="1kg" data-price="30.00">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="in-text">
+                <div class="price">
+                    <h6>دج0.00</h6> <!-- Default price, will update dynamically -->
+                </div>
+                <div class="s-button">
+                    <a href="#">اطلب الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2>إرسال الطلب</h2>
+            <form id="orderForm">
+                <div class="order-summary">
+                    <h3>تفاصيل الطلب</h3>
+                    <table id="orderTable">
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>الحجم</th>
+                                <th>الكمية</th>
+                                <th>السعر</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be dynamically added here -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="3">المجموع الكلي</th>
+                                <th id="totalPrice">دج0.00</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="wilaya">الولاية:</label>
+                    <select id="wilaya" name="wilaya" required>
+                        <option value="">اختر الولاية</option>
+                        <option value="أدرار">أدرار</option>
+                        <option value="الشلف">الشلف</option>
+                        <option value="الأغواط">الأغواط</option>
+                        <option value="أم البواقي">أم البواقي</option>
+                        <option value="باتنة">باتنة</option>
+                        <option value="بجاية">بجاية</option>
+                        <option value="بسكرة">بسكرة</option>
+                        <option value="بشار">بشار</option>
+                        <option value="البليدة">البليدة</option>
+                        <option value="البويرة">البويرة</option>
+                        <option value="تمنراست">تمنراست</option>
+                        <option value="تبسة">تبسة</option>
+                        <option value="تلمسان">تلمسان</option>
+                        <option value="تيارت">تيارت</option>
+                        <option value="تيزي وزو">تيزي وزو</option>
+                        <option value="الجزائر">الجزائر</option>
+                        <option value="الجلفة">الجلفة</option>
+                        <option value="جيجل">جيجل</option>
+                        <option value="سطيف">سطيف</option>
+                        <option value="سعيدة">سعيدة</option>
+                        <option value="سكيكدة">سكيكدة</option>
+                        <option value="سيدي بلعباس">سيدي بلعباس</option>
+                        <option value="عنابة">عنابة</option>
+                        <option value="قالمة">قالمة</option>
+                        <option value="قسنطينة">قسنطينة</option>
+                        <option value="المدية">المدية</option>
+                        <option value="مستغانم">مستغانم</option>
+                        <option value="المسيلة">المسيلة</option>
+                        <option value="معسكر">معسكر</option>
+                        <option value="ورقلة">ورقلة</option>
+                        <option value="وهران">وهران</option>
+                        <option value="البيض">البيض</option>
+                        <option value="إليزي">إليزي</option>
+                        <option value="برج بوعريريج">برج بوعريريج</option>
+                        <option value="بومرداس">بومرداس</option>
+                        <option value="الطارف">الطارف</option>
+                        <option value="تندوف">تندوف</option>
+                        <option value="تسمسيلت">تسمسيلت</option>
+                        <option value="الوادي">الوادي</option>
+                        <option value="خنشلة">خنشلة</option>
+                        <option value="سوق أهراس">سوق أهراس</option>
+                        <option value="تيبازة">تيبازة</option>
+                        <option value="ميلة">ميلة</option>
+                        <option value="عين الدفلى">عين الدفلى</option>
+                        <option value="النعامة">النعامة</option>
+                        <option value="عين تموشنت">عين تموشنت</option>
+                        <option value="غرداية">غرداية</option>
+                        <option value="غليزان">غليزان</option>
+                        <option value="تيميمون">تيميمون</option>
+                        <option value="برج باجي مختار">برج باجي مختار</option>
+                        <option value="أولاد جلال">أولاد جلال</option>
+                        <option value="بني عباس">بني عباس</option>
+                        <option value="عين صالح">عين صالح</option>
+                        <option value="عين قزام">عين قزام</option>
+                        <option value="تقرت">تقرت</option>
+                        <option value="جانت">جانت</option>
+                        <option value="المغير">المغير</option>
+                        <option value="المنيعة">المنيعة</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="baladiya">البلدية:</label>
+                    <input type="text" id="baladiya" name="baladiya" placeholder="أدخل اسم البلدية" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">إرسال الطلب</button>
+            </form>
+        </div>
+    </section>
+    <script src="../js/products.js"></script>
+</body>
+</html>
