@@ -30,88 +30,125 @@ section {
 }
 
 /* Header Beginning */
+/* Header */
 header {
-	position: fixed;
-	width: 100%;
-	top: 0;
-	right: 0;
-	z-index: 1000;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	background: transparent;
-	padding: 30px 14%;
-	transition: all .50s ease;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--grey-color); /* Add a background color */
+    padding: 20px 14%; /* Adjust padding */
+    transition: all 0.5s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Add a shadow for better visibility */
 }
 
-header.sticky {
-	padding: 12px 14%;
-	background: var(--grey-color);
-}
-
+/* Logo */
 .logo {
-	display: flex;
-	align-items: center;
-	color: var(--text-color);
-	font-size: 33px;
-	font-weight: 700;
+    display: flex;
+    align-items: center;
+    color: var(--text-color);
+    font-size: 28px; /* Adjust font size */
+    font-weight: 700;
 }
 
 .logo i {
-	vertical-align: middle;
-	margin-right: 8px;
-	color: var(--main-color);
+    vertical-align: middle;
+    margin-right: 8px;
+    color: var(--main-color);
 }
 
+/* Navigation List */
 .nav-list {
-	display: flex;
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Use gap instead of margin for better spacing */
 }
 
 .nav-list a {
-	color: var(--text-color);
-	font-size: var(--p-font);
-	font-weight: 600;
-	margin: 0 30px;
-	transition: all .50s ease;
+    color: var(--text-color);
+    font-size: var(--p-font);
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
 .nav-list a:hover {
-	color: var(--main-color);
+    color: var(--main-color);
 }
 
 .nav-list a.active {
-	color: var(--main-color);
+    color: var(--main-color);
 }
 
+/* Nav Icons */
 .nav-icons {
-	display: flex;
-	align-items: center;
-	padding: 8px 15px;
-	background: var(--main-color);
-	border-radius: 3rem;
-	box-shadow: #ff9f0d 0px 1px 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Use gap for better spacing */
 }
 
 .nav-icons i {
-	vertical-align: middle;
-	font-size: 25px;
-	color: var(--bg-color);
-	margin-right: 8px;
-	margin-left: 5px;
-	transition: all .50s ease;
+    font-size: 24px;
+    color: var(--bg-color);
+    transition: all 0.3s ease;
 }
 
 .nav-icons i:hover {
-	color: var(--text-color);
-	transform: scale(1.1);
+    color: var(--text-color);
+    transform: scale(1.1);
 }
 
+/* Menu Icon (for mobile) */
 #menu-icon {
-	font-size: 32px;
-	color: var(--bg-color);
-	z-index: 10001;
-	cursor: pointer;
-	display: none;
+    font-size: 32px;
+    color: var(--bg-color);
+    cursor: pointer;
+    display: none; /* Hide by default */
+}
+
+/* Sticky Header */
+header.sticky {
+    padding: 10px 14%; /* Reduce padding when sticky */
+    background: var(--grey-color); /* Keep the background color */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Add shadow when sticky */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 5%; /* Adjust padding for smaller screens */
+    }
+
+    .logo {
+        font-size: 24px; /* Smaller logo for mobile */
+    }
+
+    .nav-list {
+        display: none; /* Hide the nav list by default on mobile */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Position below the header */
+        left: 0;
+        width: 100%;
+        background: var(--grey-color);
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-list.active {
+        display: flex; /* Show the nav list when active */
+    }
+
+    .nav-list a {
+        margin: 10px 0; /* Adjust margin for mobile */
+    }
+
+    #menu-icon {
+        display: block; /* Show the menu icon on mobile */
+    }
 }
 /* Header End */
 
@@ -268,43 +305,49 @@ header.sticky {
 	font-size: var(--h2-font);
 }
 
+/* Shop Section */
 .shop-content {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(300px, auto));
-	gap: 2rem;
-	align-items: center;
-	margin-top: 4rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Center the rows horizontally */
+    gap: 20px;
+    padding: 20px;
+    margin-top: 4rem;
 }
 
 .row {
     position: relative;
-    padding: 10px;
+    padding: 20px;
     background: var(--grey-color);
     border-radius: 3rem;
-    border: 2px solid var(--second-color); /* Add border */
-    text-align: center; /* Center the text */
-    width: 300px; /* Set a fixed width */
-    height: 400px; /* Set a fixed height */
+    border: 2px solid var(--second-color);
+    text-align: center;
+    width: 250px; /* Fixed width for each card */
+    height: 400px; /* Fixed height for each card */
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin: 20px; /* Add margin for spacing */
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
+    box-sizing: border-box;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-	width: 300px; 
-    height: 450px; 
+.row:hover {
+    transform: translateY(-10px); /* Add hover effect */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Add shadow on hover */
 }
 
 .row img {
-    height: auto;
-    width: 80%; /* Adjust width to fit within the row */
-    transition: transform .50s ease;
+    height: 60%; /* Adjust image height */
+    width: auto; /* Maintain aspect ratio */
+    max-width: 100%; /* Ensure image doesn't overflow */
+    transition: transform 0.3s ease;
     cursor: pointer;
 }
 
 .row h3 {
     font-size: 18px;
-    margin-bottom: 5px;
+    margin: 10px 0 5px; /* Add margin for spacing */
     font-weight: 700;
     color: var(--text-color);
 }
@@ -312,8 +355,8 @@ header.sticky {
 .row p {
     color: var(--second-color);
     font-size: var(--p-font);
-    line-height: 30px;
-    margin-bottom: 1.1rem;
+    line-height: 1.5; /* Adjust line height for better readability */
+    margin: 5px 0; /* Add margin for spacing */
     color: var(--text-color);
 }
 
@@ -651,88 +694,151 @@ header.sticky {
 
 /* shop page end */
 
+/* Form Section */
 .form-section {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
-	width: 80%;
-	margin: 0 auto;
+    width: 100%; /* Full width */
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
-/* Form Styles */
+/* Form Container */
 .form-container {
-    width: 80%; /* Set the width to 50% of the page */
+    width: 100%; /* Full width by default */
+    max-width: 800px; /* Limit maximum width for larger screens */
     background: var(--grey-color);
     padding: 20px;
     border-radius: 1rem;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    box-sizing: border-box;
 }
 
+/* Form Heading */
 .form-container h2 {
-	font-size: var(--h2-font);
-	color: var(--main-color);
-	margin-bottom: 1.5rem;
-	text-align: center;
+    font-size: var(--h2-font);
+    color: var(--main-color);
+    margin-bottom: 1.5rem;
+    text-align: center;
 }
 
+/* Order Summary Table */
+.order-summary {
+    margin-bottom: 1.5rem;
+}
+
+.order-summary h3 {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+.order-summary table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+.order-summary th,
+.order-summary td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid var(--second-color);
+}
+
+.order-summary th {
+    background: var(--main-color);
+    color: var(--bg-color);
+    font-weight: 600;
+}
+
+.order-summary tfoot th {
+    background: var(--second-color);
+    color: var(--text-color);
+}
+
+/* Form Group */
 .form-group {
-	margin-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
 }
 
 .form-group label {
-	display: block;
-	font-size: var(--p-font);
-	color: var(--text-color);
-	margin-bottom: 0.5rem;
-	font-weight: 600;
+    display: block;
+    font-size: var(--p-font);
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
-	width: 100%;
-	padding: 12px;
-	font-size: var(--p-font);
-	color: var(--text-color);
-	background: var(--bg-color);
-	border: 2px solid var(--main-color);
-	border-radius: 8px;
-	outline: none;
-	transition: all 0.3s ease;
+    width: 100%;
+    padding: 12px;
+    font-size: var(--p-font);
+    color: var(--text-color);
+    background: var(--bg-color);
+    border: 2px solid var(--main-color);
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-	border-color: var(--main-color);
-	box-shadow: 0px 0px 8px rgba(255, 159, 13, 0.5);
+    border-color: var(--main-color);
+    box-shadow: 0px 0px 8px rgba(255, 159, 13, 0.5);
 }
 
-textarea {
-	resize: none;
-	height: 120px;
-}
-
+/* Submit Button */
 .submit-btn {
-	display: block;
-	width: 100%;
-	padding: 12px;
-	background: var(--main-color);
-	color: var(--bg-color);
-	font-size: var(--p-font);
-	font-weight: 600;
-	border: none;
-	border-radius: 8px;
-	cursor: pointer;
-	transition: all 0.3s ease;
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: var(--main-color);
+    color: var(--bg-color);
+    font-size: var(--p-font);
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
 .submit-btn:hover {
-	background: var(--text-color);
-	color: var(--bg-color);
-	box-shadow: 0px 0px 12px rgba(255, 159, 13, 0.6);
+    background: var(--text-color);
+    color: var(--bg-color);
+    box-shadow: 0px 0px 12px rgba(255, 159, 13, 0.6);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-container {
+        width: 90%; /* Adjust width for smaller screens */
+        padding: 15px; /* Reduce padding */
+    }
+
+    .form-container h2 {
+        font-size: 1.5rem; /* Smaller heading for mobile */
+    }
+
+    .order-summary th,
+    .order-summary td {
+        padding: 8px; /* Smaller padding for table cells */
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 10px; /* Smaller padding for inputs */
+    }
+
+    .submit-btn {
+        padding: 10px; /* Smaller padding for button */
+    }
 }
 
 
@@ -807,30 +913,43 @@ textarea {
 
 
 /* Product Page */
+
 .product-page {
     display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
     align-items: center;
     gap: 2rem;
-    padding: 50px 10%;
+    padding: 20px;
     background: var(--grey-color);
     border-radius: 2rem;
     margin: 20px;
+    box-sizing: border-box;
+}
+
+/* Product Image */
+.product-image {
+    flex: 1 1 100%; /* Full width on small screens */
+    max-width: 400px; /* Limit maximum width */
+    margin: 0 auto; /* Center the image */
 }
 
 .product-image img {
     width: 100%;
-    max-width: 400px;
     border-radius: 1rem;
 }
 
+/* Product Info */
 .product-info {
-    max-width: 600px;
+    flex: 1 1 100%; /* Full width on small screens */
+    max-width: 600px; /* Limit maximum width */
+    margin: 0 auto; /* Center the content */
 }
 
 .product-info h1 {
     font-size: var(--h2-font);
     color: var(--main-color);
     margin-bottom: 1rem;
+    text-align: center; /* Center the heading */
 }
 
 .product-info .description {
@@ -838,12 +957,13 @@ textarea {
     color: var(--second-color);
     line-height: 1.6;
     margin-bottom: 2rem;
+    text-align: center; /* Center the description */
 }
 
 /* Size Selection */
 .size-selection {
     margin: 15px 0;
-    text-align: right;
+    text-align: center; /* Center the size options */
 }
 
 .size-option {
@@ -889,6 +1009,75 @@ textarea {
     text-align: center;
 }
 
+/* Price and Order Button */
+.in-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.price h6 {
+    font-size: 1.2rem;
+    color: var(--main-color);
+}
+
+.s-button a {
+    padding: 10px 20px;
+    background: var(--main-color);
+    color: var(--bg-color);
+    font-size: var(--p-font);
+    font-weight: 600;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.s-button a:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+    box-shadow: 0px 0px 12px rgba(255, 159, 13, 0.6);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .product-page {
+        flex-direction: column; /* Stack image and info vertically */
+        padding: 15px; /* Reduce padding */
+    }
+
+    .product-info h1 {
+        font-size: 1.5rem; /* Smaller heading for mobile */
+    }
+
+    .product-info .description {
+        font-size: 0.9rem; /* Smaller description for mobile */
+    }
+
+    .size-option span {
+        font-size: 0.8rem; /* Smaller font size for size options */
+    }
+
+    .quantity-control button {
+        width: 25px;
+        height: 25px;
+        font-size: 0.9rem;
+    }
+
+    .quantity-control .quantity {
+        font-size: 0.9rem;
+    }
+
+    .in-text {
+        flex-direction: column; /* Stack price and button vertically */
+        gap: 10px;
+    }
+
+    .s-button a {
+        width: 100%; /* Full width button */
+        text-align: center;
+    }
+}
 /* Order Form */
 .form-container {
     padding: 50px 10%;
