@@ -40,10 +40,10 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--grey-color); /* Add a background color */
-    padding: 20px 14%; /* Adjust padding */
+    background: var(--bg-color);
+    padding: 20px 14%;
     transition: all 0.5s ease;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Add a shadow for better visibility */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 /* Logo */
@@ -51,7 +51,7 @@ header {
     display: flex;
     align-items: center;
     color: var(--text-color);
-    font-size: 28px; /* Adjust font size */
+    font-size: 28px;
     font-weight: 700;
 }
 
@@ -111,29 +111,30 @@ header {
 
 /* Sticky Header */
 header.sticky {
-    padding: 10px 14%; /* Reduce padding when sticky */
-    background: var(--grey-color); /* Keep the background color */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Add shadow when sticky */
+    padding: 10px 14%;
+    background: var(--bg-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
     header {
-        padding: 15px 5%; /* Adjust padding for smaller screens */
+        padding: 15px 5%;
+        background: var(--bg-color);
     }
 
     .logo {
-        font-size: 24px; /* Smaller logo for mobile */
+        font-size: 24px;
     }
 
     .nav-list {
-        display: none; /* Hide the nav list by default on mobile */
+        display: none;
         flex-direction: column;
         position: absolute;
-        top: 100%; /* Position below the header */
+        top: 100%;
         left: 0;
         width: 100%;
-        background: var(--grey-color);
+        background: var(--bg-color);
         padding: 20px;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     }
@@ -289,6 +290,329 @@ header.sticky {
 	margin-bottom: 3rem;
 }
 /* About US End */
+
+/* Special Offer Section Beginning */
+.special-offer {
+	background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+	padding: 70px 14% 60px;
+}
+
+.offer-container {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	align-items: center;
+	gap: 4rem;
+	margin-top: 3rem;
+	background: var(--bg-color);
+	padding: 3rem;
+	border-radius: 2rem;
+	box-shadow: 0 8px 20px rgba(255, 159, 13, 0.2);
+}
+
+.offer-content {
+	position: relative;
+}
+
+.offer-badge {
+	display: inline-block;
+	background: var(--main-color);
+	color: var(--bg-color);
+	padding: 10px 20px;
+	border-radius: 2rem;
+	font-weight: 600;
+	margin-bottom: 1.5rem;
+	animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+	0%, 100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.05);
+	}
+}
+
+.offer-content h3 {
+	font-size: 2rem;
+	color: var(--text-color);
+	margin-bottom: 2rem;
+	line-height: 1.3;
+}
+
+.offer-products {
+	margin-bottom: 2rem;
+}
+
+.offer-products ul {
+	list-style: none;
+	padding: 0;
+}
+
+.offer-products li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: var(--p-font);
+	color: var(--text-color);
+	margin-bottom: 1rem;
+	padding: 10px;
+	background: var(--grey-color);
+	border-radius: 1rem;
+}
+
+.offer-products li i {
+	color: var(--main-color);
+	font-size: 24px;
+}
+
+.offer-price {
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+	margin-bottom: 1.5rem;
+}
+
+.old-price {
+	text-decoration: line-through;
+	color: var(--second-color);
+}
+
+.old-price span {
+	font-size: 14px;
+	display: block;
+	margin-bottom: 5px;
+}
+
+.old-price h4 {
+	font-size: 1.5rem;
+}
+
+.new-price span {
+	font-size: 14px;
+	display: block;
+	margin-bottom: 5px;
+	color: var(--main-color);
+}
+
+.new-price h3 {
+	font-size: 2.5rem;
+	color: var(--main-color);
+	font-weight: 700;
+}
+
+.offer-savings {
+	background: #28a745;
+	color: white;
+	padding: 10px 20px;
+	border-radius: 1rem;
+	display: inline-block;
+	margin-bottom: 2rem;
+	font-weight: 600;
+}
+
+.offer-image {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1rem;
+	position: relative;
+}
+
+.offer-image img {
+	width: 100%;
+	height: auto;
+	border-radius: 1rem;
+	transition: transform 0.3s ease;
+}
+
+.offer-img-1 {
+	grid-column: 1 / 3;
+	justify-self: center;
+	max-width: 250px;
+}
+
+.offer-img-2,
+.offer-img-3 {
+	max-width: 150px;
+	justify-self: center;
+}
+
+.offer-image img:hover {
+	transform: scale(1.05);
+}
+
+/* Special Offer Page Styles */
+.special-offer-page .offer-images-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1rem;
+	background: var(--grey-color);
+	padding: 2rem;
+	border-radius: 1rem;
+}
+
+.special-offer-page .offer-images-grid img {
+	width: 100%;
+	height: auto;
+	border-radius: 1rem;
+}
+
+.offer-badge-large {
+	display: inline-block;
+	margin-bottom: 1rem;
+}
+
+.offer-badge-large span {
+	background: var(--main-color);
+	color: var(--bg-color);
+	padding: 12px 25px;
+	border-radius: 2rem;
+	font-weight: 600;
+	font-size: 1.1rem;
+	animation: pulse 2s infinite;
+}
+
+.offer-products-list {
+	margin: 2rem 0;
+}
+
+.offer-item {
+	display: flex;
+	gap: 15px;
+	align-items: flex-start;
+	margin-bottom: 1.5rem;
+	padding: 15px;
+	background: var(--grey-color);
+	border-radius: 1rem;
+}
+
+.offer-item i {
+	font-size: 28px;
+	color: var(--main-color);
+	flex-shrink: 0;
+}
+
+.offer-item h3 {
+	font-size: 1.2rem;
+	margin-bottom: 5px;
+	color: var(--text-color);
+}
+
+.offer-item p {
+	font-size: 0.95rem;
+	color: var(--second-color);
+	line-height: 1.5;
+}
+
+.offer-pricing {
+	background: var(--grey-color);
+	padding: 20px;
+	border-radius: 1rem;
+	margin: 2rem 0;
+}
+
+.price-comparison {
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	gap: 2rem;
+	margin-bottom: 1rem;
+}
+
+.regular-price {
+	text-align: center;
+}
+
+.regular-price span {
+	font-size: 0.9rem;
+	color: var(--second-color);
+	display: block;
+	margin-bottom: 5px;
+}
+
+.regular-price h4 {
+	font-size: 1.8rem;
+	text-decoration: line-through;
+	color: var(--second-color);
+}
+
+.special-price {
+	text-align: center;
+}
+
+.special-price span {
+	font-size: 1rem;
+	color: var(--main-color);
+	display: block;
+	margin-bottom: 5px;
+	font-weight: 600;
+}
+
+.special-price h2 {
+	font-size: 3rem;
+	color: var(--main-color);
+	font-weight: 700;
+}
+
+.savings-badge {
+	text-align: center;
+}
+
+.savings-badge p {
+	background: #28a745;
+	color: white;
+	padding: 12px 30px;
+	border-radius: 2rem;
+	display: inline-block;
+	font-size: 1.2rem;
+	font-weight: 600;
+}
+
+/* Responsive for Special Offer */
+@media (max-width: 860px) {
+	.offer-container {
+		grid-template-columns: 1fr;
+		padding: 2rem;
+	}
+
+	.offer-image {
+		order: -1;
+	}
+
+	.special-offer-page .offer-images-grid {
+		grid-template-columns: 1fr;
+		padding: 1rem;
+	}
+
+	.price-comparison {
+		flex-direction: column;
+		gap: 1rem;
+	}
+}
+
+@media (max-width: 520px) {
+	.offer-content h3 {
+		font-size: 1.5rem;
+	}
+
+	.new-price h3 {
+		font-size: 2rem;
+	}
+
+	.offer-price {
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.special-price h2 {
+		font-size: 2.5rem;
+	}
+
+	.regular-price h4 {
+		font-size: 1.5rem;
+	}
+}
+/* Special Offer Section End */
 
 /* Our Shop Beginning */
 .middle-text {
@@ -531,7 +855,13 @@ header.sticky {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
+	justify-content: center;
 	gap: 3rem;
+}
+
+.main-d {
+	flex: 1 1 250px;
+	min-width: 250px;
 }
 
 .main-d a {
@@ -625,10 +955,9 @@ header.sticky {
 .order-summary {
 	margin: 20px;
 	padding: 20px;
-	
-	
 	background: var(--grey-color);
 	border-radius: 1rem;
+	overflow-x: auto;
 }
 
 .order-summary h3 {
@@ -640,6 +969,7 @@ header.sticky {
 #orderTable {
 	width: 100%;
 	border-collapse: collapse;
+	min-width: 400px;
 }
 
 #orderTable th,
@@ -829,6 +1159,23 @@ header.sticky {
     .order-summary td {
         padding: 8px; /* Smaller padding for table cells */
     }
+
+	.order-summary {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		margin: 10px 0;
+		padding: 15px 10px;
+	}
+
+	#orderTable {
+		font-size: 0.9rem;
+	}
+
+	#orderTable th,
+	#orderTable td {
+		padding: 8px 5px;
+		border: 3px solid var(--main-color);
+	}
 
     .form-group input,
     .form-group select,
@@ -1224,6 +1571,7 @@ header.sticky {
 
 	.nav-list.open {
 		top: 100%;
+		background: var(--bg-color);
 	}
 }
 
@@ -1303,6 +1651,17 @@ header.sticky {
 
 	.details {
 		gap: 1.5rem;
+		flex-direction: column;
+		width: 100%;
+	}
+
+	.main-d {
+		width: 100%;
+		text-align: center;
+	}
+
+	.main-d .container-box {
+		width: 100%;
 	}
 
 	.row {
@@ -1322,6 +1681,29 @@ header.sticky {
     .row p {
         font-size: var(--p-font-smaller); /* Adjust font size for very small screens */
     }
+
+	/* Fix order summary table overflow on mobile */
+	.order-summary {
+		margin: 10px 0;
+		padding: 10px;
+	}
+
+	#orderTable {
+		font-size: 0.8rem;
+		min-width: 100%;
+	}
+
+	#orderTable th,
+	#orderTable td {
+		padding: 6px 4px;
+		border: 2px solid var(--main-color);
+		font-size: 0.75rem;
+	}
+
+	.form-container {
+		padding: 15px;
+		margin: 10px;
+	}
 }
 
 @media (max-width: 475px) {

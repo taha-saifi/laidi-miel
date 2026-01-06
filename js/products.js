@@ -95,7 +95,7 @@ document.getElementById("orderForm").addEventListener("submit", function (event)
 
     // Clean input data
     let fullName = document.getElementById("fullName").value.trim();
-    let phone = "+213" + document.getElementById("phone").value.trim();
+    let phone = "0" + document.getElementById("phone").value.trim();
     let wilaya = document.getElementById("wilaya").value;
     let baladiya = document.getElementById("baladiya").value.trim();
     let totalText = document.getElementById("totalPrice").innerText.trim().replace("دج", "").replace(",", ".");
