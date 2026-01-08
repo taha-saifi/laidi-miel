@@ -150,8 +150,8 @@ document.getElementById("orderForm").addEventListener("submit", function (event)
     let fullName = document.getElementById("fullName").value.trim();
     let phone = document.getElementById("phone").value.trim();
     let wilaya = document.getElementById("wilaya").value;
-    let baladiya = document.getElementById("baladiya").value.trim();
-    let address = document.getElementById("address") ? document.getElementById("address").value.trim() : "";
+    let baladiya = ""; // Empty - field removed from form
+    let address = ""; // Empty - field removed from form
     let totalPrice = document.getElementById("totalPrice").innerText.trim();
 
     // Prepare data object
