@@ -441,6 +441,145 @@ header.sticky {
 	align-items: center;
 }
 
+.carousel-container {
+	position: relative;
+	width: 100%;
+	max-width: 500px;
+	overflow: hidden;
+	border-radius: 1rem;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-images {
+	position: relative;
+	width: 100%;
+	height: auto;
+	display: flex;
+	align-items: center;
+}
+
+.pack-image {
+	display: none;
+	width: 100%;
+	height: auto;
+	border-radius: 1rem;
+	object-fit: cover;
+	animation: fadeIn 0.5s ease-in-out;
+}
+
+.pack-image.active {
+	display: block;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.carousel-btn {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: rgba(255, 159, 13, 0.8);
+	color: white;
+	border: none;
+	padding: 1rem;
+	cursor: pointer;
+	border-radius: 50%;
+	width: 45px;
+	height: 45px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 10;
+	transition: all 0.3s ease;
+	font-size: 1.5rem;
+}
+
+.carousel-btn:hover {
+	background: var(--main-color);
+	transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn.prev {
+	left: 10px;
+}
+
+.carousel-btn.next {
+	right: 10px;
+}
+
+.carousel-dots {
+	position: absolute;
+	bottom: 15px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	gap: 10px;
+	z-index: 10;
+}
+
+.dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.5);
+	cursor: pointer;
+	transition: all 0.3s ease;
+	border: 2px solid rgba(255, 159, 13, 0.5);
+}
+
+.dot:hover,
+.dot.active {
+	background: var(--main-color);
+	border-color: white;
+	transform: scale(1.2);
+}
+
+.pack-images-scroll {
+	display: flex;
+	gap: 1rem;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-behavior: smooth;
+	padding: 1rem 0;
+	width: 100%;
+	max-width: 500px;
+	scrollbar-width: thin;
+	scrollbar-color: var(--main-color) #f1f1f1;
+}
+
+.pack-images-scroll::-webkit-scrollbar {
+	height: 8px;
+}
+
+.pack-images-scroll::-webkit-scrollbar-track {
+	background: #f1f1f1;
+	border-radius: 10px;
+}
+
+.pack-images-scroll::-webkit-scrollbar-thumb {
+	background: var(--main-color);
+	border-radius: 10px;
+}
+
+.pack-images-scroll::-webkit-scrollbar-thumb:hover {
+	background: #e68d00;
+}
+
+.pack-image {
+	min-width: 100%;
+	width: 100%;
+	height: auto;
+	border-radius: 1rem;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+	object-fit: cover;
+}
+
 .single-pack-image {
 	width: 100%;
 	max-width: 500px;
@@ -573,6 +712,14 @@ header.sticky {
 
 	.offer-img-single {
 		max-width: 350px;
+	}
+
+	.carousel-container {
+		max-width: 400px;
+	}
+
+	.pack-images-scroll {
+		max-width: 400px;
 	}
 
 	.single-pack-image {
