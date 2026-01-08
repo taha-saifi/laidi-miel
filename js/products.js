@@ -1,5 +1,55 @@
 
 // JavaScript for Quantity Controls and Order Form Submission
+
+// Custom Notification Function
+function showNotification(type, title, message, redirectUrl = null) {
+    // Create overlay
+    const overlay = document.createElement('div');
+    overlay.className = 'notification-overlay';
+    
+    // Create modal
+    const modal = document.createElement('div');
+    modal.className = 'notification-modal';
+    
+    // Create icon
+    const icon = document.createElement('div');
+    icon.className = `notification-icon ${type}`;
+    icon.innerHTML = type === 'success' ? '<i class="bx bx-check"></i>' : '<i class="bx bx-x"></i>';
+    
+    // Create title
+    const titleEl = document.createElement('h2');
+    titleEl.textContent = title;
+    
+    // Create message
+    const messageEl = document.createElement('p');
+    messageEl.textContent = message;
+    
+    // Create button
+    const button = document.createElement('button');
+    button.className = 'notification-btn';
+    button.textContent = 'حسناً';
+    button.onclick = () => {
+        overlay.classList.remove('show');
+        setTimeout(() => {
+            document.body.removeChild(overlay);
+            if (redirectUrl) {
+                window.location.href = redirectUrl;
+            }
+        }, 300);
+    };
+    
+    // Assemble modal
+    modal.appendChild(icon);
+    modal.appendChild(titleEl);
+    modal.appendChild(messageEl);
+    modal.appendChild(button);
+    overlay.appendChild(modal);
+    
+    // Add to body and show
+    document.body.appendChild(overlay);
+    setTimeout(() => overlay.classList.add('show'), 10);
+}
+
 document.querySelectorAll('.quantity-plus').forEach(button => {
     button.addEventListener('click', function () {
         const quantityElement = this.parentElement.querySelector('.quantity');
@@ -71,79 +121,79 @@ function updateOrderSummary() {
     document.getElementById('totalPrice').textContent = `دج${totalPrice.toFixed(2)}`;
 }
 
+// Initialize order summary on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Check if we're on a product page (has order table)
+    if (document.getElementById('orderTable')) {
+        updateOrderSummary();
+    }
+});
+
 document.getElementById("orderForm").addEventListener("submit", function (event) {
     event.preventDefault();
 
-    let orderDetails = [];
+    // Get order details from table
+    let orderDetailsText = "";
     let rows = document.querySelectorAll("#orderTable tbody tr");
 
     rows.forEach(row => {
         let columns = row.querySelectorAll("td");
         let product = columns[0].innerText.trim();
         let size = columns[1].innerText.trim();
-        let quantity = parseInt(columns[2].innerText.trim(), 10); // Convert to number
-        let priceText = columns[3].innerText.trim().replace("دج", "").replace(",", "."); // Remove "دج" and convert to valid number format
-        let price = parseFloat(priceText); // Convert to number
-
-        orderDetails.push({
-            product: product,
-            size: size,
-            quantity: quantity,
-            price: price
-        });
+        let quantity = columns[2].innerText.trim();
+        let price = columns[3].innerText.trim();
+        
+        orderDetailsText += `${product} - ${size} - الكمية: ${quantity} - ${price}\n`;
     });
 
-    // Clean input data
+    // Get form data
     let fullName = document.getElementById("fullName").value.trim();
-    let phone = "0" + document.getElementById("phone").value.trim();
+    let phone = document.getElementById("phone").value.trim();
     let wilaya = document.getElementById("wilaya").value;
     let baladiya = document.getElementById("baladiya").value.trim();
-    let totalText = document.getElementById("totalPrice").innerText.trim().replace("دج", "").replace(",", ".");
-    let total = parseFloat(totalText); // Ensure it's a number
+    let address = document.getElementById("address") ? document.getElementById("address").value.trim() : "";
+    let totalPrice = document.getElementById("totalPrice").innerText.trim();
 
+    // Prepare data object
     let formData = {
         fullName: fullName,
         phone: phone,
         wilaya: wilaya,
         baladiya: baladiya,
-        orders: orderDetails,
-        total: total
+        address: address,
+        orderDetails: orderDetailsText,
+        totalPrice: totalPrice
     };
 
-    console.log(formData); // Debugging: Check the cleaned data in the console
+    console.log("Sending order:", formData);
 
-    // Convert formData to query parameters
-    const queryParams = new URLSearchParams();
-    queryParams.set("fullName", formData.fullName);
-    queryParams.set("phone", formData.phone);
-    queryParams.set("wilaya", formData.wilaya);
-    queryParams.set("baladiya", formData.baladiya);
-    queryParams.set("orders", JSON.stringify(formData.orders)); // Convert orders array to JSON string
-    queryParams.set("total", formData.total);
+    // IMPORTANT: Replace this URL with your Google Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynSwp5YVJgymK2LlajjOaTPau41KEzKzN8R3nPymsT7EEpJ_J6OAz18cqLuHgDSxU/exec";
 
-    // Send the data as a GET request
-    fetch(`https://script.google.com/macros/s/AKfycbz69MfRHC6GJdFiP8toDDfC8tTLta16xDuL8nw4LlY8QbAq7AveWWyWBU7nH853Ppu6/exec?${queryParams.toString()}`, {
-        method: "GET"
+    // Send the data using POST method
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData)
     })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Network response was not ok");
-        }
-        return response.text(); // First, read the response as text
+    .then(() => {
+        showNotification(
+            'success',
+            'تم إرسال الطلب بنجاح! 🎉',
+            'شكراً لك! تم استلام طلبك بنجاح. سنتواصل معك قريباً لتأكيد الطلب والتوصيل.',
+            '../index.html'
+        );
     })
-    .then(text => {
-        try {
-            const data = JSON.parse(text); // Try to parse the text as JSON
-            if (data.status === "success") {
-                alert("تم إرسال الطلب بنجاح!");
-				window.location.href = "../index.html";
-            } else {
-                alert("خطأ: " + data.message);
-            }
-        } catch (error) {
-            console.error("Failed to parse response:", text); // Log the raw response for debugging
-            throw new Error("Invalid JSON response");
-        }
-    })
-    .catch(error => alert("فشل الاتصال بالسيرفر: " + error));
+    .catch(error => {
+        console.error("Error:", error);
+        showNotification(
+            'error',
+            'حدث خطأ ⚠️',
+            'عذراً، حدث خطأ في إرسال الطلب. يرجى المحاولة مرة أخرى أو الاتصال بنا مباشرة على 0674327490',
+            null
+        );
+    });
 });

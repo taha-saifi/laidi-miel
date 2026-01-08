@@ -412,9 +412,9 @@ header.sticky {
 }
 
 .offer-image {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 1rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 	position: relative;
 }
 
@@ -425,16 +425,9 @@ header.sticky {
 	transition: transform 0.3s ease;
 }
 
-.offer-img-1 {
-	grid-column: 1 / 3;
-	justify-self: center;
-	max-width: 250px;
-}
-
-.offer-img-2,
-.offer-img-3 {
-	max-width: 150px;
-	justify-self: center;
+.offer-img-single {
+	max-width: 400px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .offer-image img:hover {
@@ -442,19 +435,18 @@ header.sticky {
 }
 
 /* Special Offer Page Styles */
-.special-offer-page .offer-images-grid {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 1rem;
-	background: var(--grey-color);
-	padding: 2rem;
-	border-radius: 1rem;
+.special-offer-page .product-image {
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
 
-.special-offer-page .offer-images-grid img {
+.single-pack-image {
 	width: 100%;
+	max-width: 500px;
 	height: auto;
 	border-radius: 1rem;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .offer-badge-large {
@@ -579,9 +571,12 @@ header.sticky {
 		order: -1;
 	}
 
-	.special-offer-page .offer-images-grid {
-		grid-template-columns: 1fr;
-		padding: 1rem;
+	.offer-img-single {
+		max-width: 350px;
+	}
+
+	.single-pack-image {
+		max-width: 400px;
 	}
 
 	.price-comparison {
@@ -611,6 +606,14 @@ header.sticky {
 	.regular-price h4 {
 		font-size: 1.5rem;
 	}
+
+	.offer-img-single {
+		max-width: 280px;
+	}
+
+	.single-pack-image {
+		max-width: 300px;
+	}
 }
 /* Special Offer Section End */
 
@@ -634,54 +637,79 @@ header.sticky {
     display: flex;
     flex-wrap: wrap;
     justify-content: center; /* Center the rows horizontally */
-    gap: 20px;
+    gap: 30px;
     padding: 20px;
     margin-top: 4rem;
 }
 
 .row {
     position: relative;
-    padding: 20px;
-    background: var(--grey-color);
-    border-radius: 3rem;
-    border: 2px solid var(--second-color);
+    padding: 25px;
+    background: var(--bg-color);
+    border-radius: 2rem;
+    border: none;
     text-align: center;
-    width: 250px; /* Fixed width for each card */
-    height: 400px; /* Fixed height for each card */
+    width: 280px; /* Fixed width for each card */
     display: flex;
     flex-direction: column;
-    justify-content: center; /* Center content vertically */
-    align-items: center; /* Center content horizontally */
+    justify-content: space-between;
+    align-items: center;
     box-sizing: border-box;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .row:hover {
-    transform: translateY(-10px); /* Add hover effect */
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Add shadow on hover */
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(255, 159, 13, 0.3);
 }
 
 .row img {
-    height: 60%; /* Adjust image height */
-    width: auto; /* Maintain aspect ratio */
-    max-width: 100%; /* Ensure image doesn't overflow */
+    height: 200px;
+    width: 200px;
+    object-fit: contain;
+    border-radius: 1.5rem;
     transition: transform 0.3s ease;
     cursor: pointer;
+    margin-bottom: 15px;
 }
 
 .row h3 {
-    font-size: 18px;
-    margin: 10px 0 5px; /* Add margin for spacing */
+    font-size: 20px;
+    margin: 15px 0 10px;
     font-weight: 700;
     color: var(--text-color);
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .row p {
     color: var(--second-color);
-    font-size: var(--p-font);
-    line-height: 1.5; /* Adjust line height for better readability */
-    margin: 5px 0; /* Add margin for spacing */
-    color: var(--text-color);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 5px 0;
+    min-height: 40px;
+}
+
+.row .order-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--main-color);
+    color: var(--bg-color);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 2rem;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.row .order-btn:hover {
+    background: var(--text-color);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 159, 13, 0.4);
 }
 
 
@@ -791,92 +819,127 @@ header.sticky {
 /* Review End */
 
 /* Contact Beginning */
+.contact {
+	background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+	padding: 80px 14% 80px;
+}
+
 .contact-content {
 	display: flex;
 	align-items: center;
-	flex-flow: column wrap;
-}
-
-.contact-img {
-	display: flex;
-	text-align: center;
-	flex-wrap: wrap;
-	gap: 4rem;
-	margin-bottom: 5rem;
-}
-
-.contact-img img {
-	width: 100%;
-	max-width: 200px;
-	height: auto;
-	cursor: pointer;
-	transition: all .50s ease;
-}
-
-.contact-img img:hover {
-	transform: scale(0.9);
+	flex-direction: column;
+	gap: 3rem;
 }
 
 .contact-text {
 	text-align: center;
-	margin-bottom: 4rem;
+	max-width: 800px;
+	margin-bottom: 2rem;
 }
 
 .contact-text h2 {
 	font-size: var(--h2-font);
-	margin-bottom: 10px;
+	margin-bottom: 1rem;
+	color: var(--text-color);
 }
 
 .contact-text p {
 	color: var(--second-color);
 	font-size: var(--p-font);
-	max-width: 950px;
-	line-height: 30px;
-	margin-bottom: 3rem;
-}
-
-.social i {
-	display: inline-block;
-	font-size: 32px;
-	color: var(--second-color);
-	margin: 0 20px;
-	transition: all .50s ease;
-}
-
-.social .active i {
-	color: var(--main-color);
-}
-
-.social i:hover {
-	color: var(--main-color);
+	line-height: 1.8;
 }
 
 .details {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
+	align-items: stretch;
 	justify-content: center;
-	gap: 3rem;
+	gap: 2.5rem;
+	width: 100%;
 }
 
 .main-d {
-	flex: 1 1 250px;
-	min-width: 250px;
+	flex: 1 1 300px;
+	max-width: 350px;
+	min-width: 280px;
 }
 
-.main-d a {
+.contact-card {
+	background: var(--bg-color);
+	padding: 40px 30px;
+	border-radius: 2rem;
+	text-align: center;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+	transition: all 0.3s ease;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.contact-card:hover {
+	transform: translateY(-10px);
+	box-shadow: 0 10px 30px rgba(255, 159, 13, 0.2);
+}
+
+.contact-icon {
+	width: 80px;
+	height: 80px;
+	background: linear-gradient(135deg, var(--main-color), #ffb84d);
+	border-radius: 50%;
 	display: flex;
 	align-items: center;
-	color: var(--text-color);
-	font-size: 20px;
-	font-weight: 600;
+	justify-content: center;
+	margin-bottom: 20px;
 }
 
-.main-d i {
-	vertical-align: middle;
-	margin-right: 12px;
-	font-size: 28px;
+.contact-icon i {
+	font-size: 40px;
+	color: var(--bg-color);
+}
+
+.contact-card h3 {
+	font-size: 1.4rem;
+	color: var(--text-color);
+	margin-bottom: 10px;
+	font-weight: 700;
+}
+
+.contact-card p {
+	color: var(--second-color);
+	font-size: 1rem;
+	margin-bottom: 20px;
+	line-height: 1.6;
+}
+
+.contact-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
 	color: var(--main-color);
+	font-size: 1rem;
+	font-weight: 600;
+	text-decoration: none;
+	padding: 12px 25px;
+	border: 2px solid var(--main-color);
+	border-radius: 2rem;
+	transition: all 0.3s ease;
+}
+
+.contact-link:hover {
+	background: var(--main-color);
+	color: var(--bg-color);
+	transform: translateX(-5px);
+}
+
+.contact-link i {
+	font-size: 20px;
+	transition: transform 0.3s ease;
+}
+
+.contact-link:hover i {
+	transform: translateX(-5px);
 }
 /* Contact End */
 
@@ -1493,20 +1556,20 @@ header.sticky {
 
 	.row {
         width: 250px; /* Adjust width for smaller screens */
-        height: 400px; /* Adjust height for smaller screens */
-        padding: 10px; /* Adjust padding for smaller screens */
+        padding: 20px; /* Adjust padding for smaller screens */
     }
 
     .row img {
-        width: 70%; /* Adjust image width for smaller screens */
+        height: 180px; /* Adjust image height for smaller screens */
+        width: 180px;
     }
 
     .row h3 {
-        font-size: 16px; /* Adjust font size for smaller screens */
+        font-size: 18px; /* Adjust font size for smaller screens */
     }
 
     .row p {
-        font-size: var(--p-font-small); /* Adjust font size for smaller screens */
+        font-size: 0.9rem; /* Adjust font size for smaller screens */
     }
 }
 
@@ -1630,23 +1693,9 @@ header.sticky {
 		height: 100vh;
 	}
 
-
-	.contact-img {
-		gap: 1.5rem;
-	}
-
-	.contact-img img {
-		width: 100%;
-		max-width: 170px;
-		height: auto;
-	}
-
-	.social i {
-		margin: 0 10px;
-	}
-
 	.contact-text p {
 		max-width: 100%;
+		font-size: 0.95rem;
 	}
 
 	.details {
@@ -1657,29 +1706,49 @@ header.sticky {
 
 	.main-d {
 		width: 100%;
-		text-align: center;
+		max-width: 100%;
 	}
 
-	.main-d .container-box {
-		width: 100%;
+	.contact-card {
+		padding: 30px 20px;
+	}
+
+	.contact-icon {
+		width: 70px;
+		height: 70px;
+	}
+
+	.contact-icon i {
+		font-size: 35px;
+	}
+
+	.contact-card h3 {
+		font-size: 1.2rem;
 	}
 
 	.row {
-        width: 200px; /* Adjust width for very small screens */
-        height: 350px; /* Adjust height for very small screens */
-        padding: 5px; /* Adjust padding for very small screens */
+        width: 220px; /* Adjust width for very small screens */
+        padding: 15px; /* Adjust padding for very small screens */
     }
 
     .row img {
-        width: 60%; /* Adjust image width for very small screens */
+        height: 160px; /* Adjust image height for very small screens */
+        width: 160px;
     }
 
     .row h3 {
-        font-size: 14px; /* Adjust font size for very small screens */
+        font-size: 16px; /* Adjust font size for very small screens */
+        min-height: 45px;
     }
 
     .row p {
-        font-size: var(--p-font-smaller); /* Adjust font size for very small screens */
+        font-size: 0.85rem; /* Adjust font size for very small screens */
+        min-height: 35px;
+    }
+
+    .row .order-btn {
+        padding: 10px 25px;
+        font-size: 0.9rem;
     }
 
 	/* Fix order summary table overflow on mobile */
@@ -1727,3 +1796,127 @@ header.sticky {
 }
 
 /* Responsive End */
+
+/* Custom Notification Modal */
+.notification-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.6);
+	display: none;
+	justify-content: center;
+	align-items: center;
+	z-index: 10000;
+	animation: fadeIn 0.3s ease;
+}
+
+.notification-overlay.show {
+	display: flex;
+}
+
+.notification-modal {
+	background: var(--bg-color);
+	padding: 40px;
+	border-radius: 2rem;
+	max-width: 500px;
+	width: 90%;
+	text-align: center;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+	animation: slideUp 0.4s ease;
+	position: relative;
+}
+
+.notification-icon {
+	width: 80px;
+	height: 80px;
+	margin: 0 auto 20px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 40px;
+}
+
+.notification-icon.success {
+	background: linear-gradient(135deg, #28a745, #20c997);
+	color: white;
+}
+
+.notification-icon.error {
+	background: linear-gradient(135deg, #dc3545, #c82333);
+	color: white;
+}
+
+.notification-modal h2 {
+	font-size: 1.8rem;
+	color: var(--text-color);
+	margin-bottom: 15px;
+}
+
+.notification-modal p {
+	font-size: 1.1rem;
+	color: var(--second-color);
+	line-height: 1.6;
+	margin-bottom: 30px;
+}
+
+.notification-btn {
+	display: inline-block;
+	padding: 12px 40px;
+	background: var(--main-color);
+	color: var(--bg-color);
+	font-size: 1rem;
+	font-weight: 600;
+	border: none;
+	border-radius: 2rem;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.notification-btn:hover {
+	background: var(--text-color);
+	transform: translateY(-2px);
+	box-shadow: 0 5px 15px rgba(255, 159, 13, 0.4);
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes slideUp {
+	from {
+		transform: translateY(50px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@media (max-width: 520px) {
+	.notification-modal {
+		padding: 30px 20px;
+	}
+
+	.notification-icon {
+		width: 70px;
+		height: 70px;
+		font-size: 35px;
+	}
+
+	.notification-modal h2 {
+		font-size: 1.5rem;
+	}
+
+	.notification-modal p {
+		font-size: 1rem;
+	}
+}
