@@ -154,6 +154,13 @@ document.getElementById("orderForm").addEventListener("submit", function (event)
     let address = ""; // Empty - field removed from form
     let totalPrice = document.getElementById("totalPrice").innerText.trim();
 
+    // Validate phone number (exactly 10 digits)
+    const phoneRegex = /^\d{10}$/;
+    if (!phoneRegex.test(phone)) {
+        showNotification('error', 'خطأ في رقم الهاتف', 'رقم الهاتف يتكون من 10 أرقام');
+        return;
+    }
+
     // Prepare data object
     let formData = {
         fullName: fullName,
